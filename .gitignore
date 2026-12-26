@@ -1,9 +1,30 @@
-.env
+# Python
 __pycache__/
+*.py[cod]
 .venv/
-node_modules/
-dist/
-*.db
+venv/
 .pytest_cache/
 .ruff_cache/
-*.pyc
+
+# Environment variables
+.env
+.env.*
+
+# Node
+node_modules/
+dist/
+build/
+
+# Django
+*.db
+db.sqlite3
+media/
+staticfiles/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

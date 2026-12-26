@@ -1,0 +1,41 @@
+# Vercel installs from here. Keep the versions equal to requirements.txt.
+[project]
+name = "panierlocal-backend"
+version = "1.0.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "django==5.2.20",
+    "djangorestframework==3.18.3",
+    "djangorestframework-simplejwt==5.5.1",
+    "drf-spectacular==0.30.0",
+    "django-cors-headers==4.9.0",
+    "psycopg[binary]==3.3.11",
+    "argon2-cffi==25.1.0",
+    "dj-database-url==3.2.0",
+    "python-dotenv==1.2.4",
+    "gunicorn==27.0.1",
+    "tzdata==2026.6",
+]
+
+[tool.black]
+line-length = 100
+extend-exclude = "migrations"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["accounts", "catalog", "common", "config", "shop"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.uv]
+package = false  # an app, not a library
